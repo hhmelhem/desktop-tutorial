@@ -1,0 +1,22 @@
+{
+  "name": "leaf",
+  "version": "1.0.0",
+  "description": "Personal library for Cloud Computing 507333",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && firebase emulators:start --only auth,firestore,hosting --project demo-leaf",
+    "test": "npm run build && firebase emulators:exec --only auth,firestore,hosting --project demo-leaf \"npm run check\"",
+    "check": "node tests/rules.mjs && playwright test --workers=1 --reporter=list",
+    "publishsite": "firebase deploy --only firestore:rules,hosting --project"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@playwright/test": "1.58.2",
+    "esbuild": "0.27.3",
+    "firebase": "12.10.0",
+    "firebase-tools": "14.27.0"
+  },
+  "private": true
+}

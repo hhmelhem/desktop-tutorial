@@ -1,0 +1,15 @@
+digraph Leaf {
+  graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.44, ranksep=0.45, splines=polyline];
+  node [shape=box, style="rounded,filled", color="#95B1A1", fillcolor="#EAF2ED", fontname="Liberation Sans", fontsize=15, margin="0.18,0.14",fontcolor="#19392D"];
+  edge [color="#3E7362", fontname="Liberation Sans", fontsize=12,fontcolor="#334940",arrowsize=.72];
+  client [label="Reader’s browser\nHTML, CSS, JavaScript", fillcolor="#154B3C",fontcolor="white"];
+  host [label="Firebase Hosting\nWeb files and settings"];
+  auth [label="Firebase Authentication\nEmail and password"];
+  rules [label="Firestore Security Rules\nOwner and field checks",fillcolor="#FCEBD9",color="#DEB586"];
+  store [label="Cloud Firestore\nPrivate book records"];
+  {rank=same; host;auth;rules;}
+  client -> host [dir=both,label="HTTPS"];
+  client -> auth [dir=both,label="Sign in / ID token"];
+  client -> rules [dir=both,label="Book request\nwith ID token"];
+  rules -> store [dir=both,label="Allowed\noperations"];
+}

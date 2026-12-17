@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.firebase/
+.firebaserc
+*.log
+.env*
+*.pem
+*.key
+*serviceAccount*
+*service-account*
+test-results/
+playwright-report/
+evidence/
+.DS_Store

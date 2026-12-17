@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf • Personal library</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap row"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#1b5546" d="M2 10Q10 9 19 17V36Q10 30 2 30ZM38 10Q30 9 21 17V36Q30 30 38 30Z"/><path fill="#cc592e" d="M16 2Q26 2 24 9L20 14Q14 10 16 2"/></svg>Leaf</div>
+<div class="row account"><span id="mode"></span><span id="who"></span><button class="soft" id="out" hidden>Log out</button></div></div></header>
+<main class="wrap">
+<p id="boot" role="status">Opening your library…</p>
+<section id="auth" hidden>
+<div class="art" role="img" aria-label="Books and coffee by an olive tree overlooking rolling hills"></div>
+<form id="login">
+<span class="eyebrow">Personal library</span>
+<h1 id="heading">Welcome back</h1><p id="intro">Log in to pick up where you left off.</p>
+<label>Email address<input required id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input required id="pass" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters"></label>
+<p role="alert" id="authError"></p><button id="enter">Log in</button>
+<div class="switch"><span id="hint">New to Leaf?</span> <button class="link" id="toggle" type="button">Create account</button></div>
+</form></section>
+<section id="shelf" hidden>
+<div class="row heading"><div><span class="eyebrow">Personal collection</span><h1>My library</h1></div><button id="add"><b>＋</b> Add book</button></div>
+<div class="tools row"><nav aria-label="Reading status" id="filters"></nav>
+<div class="row query"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" id="search" aria-label="Search titles or authors" placeholder="Search title or author"></label>
+<select id="sort" aria-label="Sort books"><option>Recent</option><option>Title A–Z</option><option>Author</option></select></div></div>
+<p id="load" role="status"></p>
+<div id="books"></div>
+<div id="empty" hidden><h2></h2><p></p><button class="soft" id="reset">Clear filters</button></div>
+</section></main>
+<dialog id="editor" aria-labelledby="editTitle"><form id="edit">
+<h2 id="editTitle">Add book</h2>
+<label>Title<input id="title" dir="auto" maxlength="120" required pattern=".*\S.*" autofocus></label>
+<label>Author<input id="author" dir="auto" maxlength="80" required pattern=".*\S.*"></label>
+<label>Reading status<select id="state"><option>To read</option><option>Reading</option><option>Finished</option></select></label>
+<label>Private notes <small>(optional)</small><textarea id="notes" dir="auto" maxlength="1000" rows="3"></textarea></label>
+<p role="alert" id="editError"></p><div class="actions row"><button type="button" class="soft cancel">Cancel</button><button id="save">Save book</button></div>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="delTitle"><h2 id="delTitle">Delete book?</h2><p id="prompt"></p><p role="alert" id="delError"></p><div class="actions row"><button class="soft cancel">Cancel</button><button id="delete">Delete book</button></div></dialog>
+<div id="toast" role="status"></div></body></html>
