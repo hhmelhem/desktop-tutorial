@@ -26,6 +26,20 @@ p{color:var(--muted);margin:10px 0 23px}label{display:block;font-weight:600;font
 .meta{display:flex;flex-direction:column;min-width:0;flex:1}.status{align-self:start;font-size:12px;font-weight:bold;color:#285442;background:#e4efe7;border-radius:5px;padding:3px 8px}.s0{color:#45526f;background:#e9edf6}.s1{background:#f9eed6;color:#89501f}
 h3{font-size:23px;letter-spacing:-.02em;margin:10px 0 3px;overflow-wrap:anywhere}article p{font-size:14px;overflow-wrap:anywhere;margin:0 0 12px}.controls{margin-top:auto;display:flex;gap:6px;margin-left:-6px}article button{font-size:13px;padding:6px}.remove{color:#98402a}.remove:hover{background:#fbe7e0}
 dialog{border:none;border-radius:18px;width:min(92%,460px);padding:28px;color:inherit;max-height:92dvh}dialog::backdrop{background:#12291e85}.actions{justify-content:flex-end;margin-top:20px}#delete{background:#a23c29}#prompt{overflow-wrap:anywhere}
-#empty{margin:50px auto;text-align:center}#empty:before{content:"";display:block;margin:0 auto 24px;width:152px;height:152px;border-radius:50%;background:url(reading.jpg) center 70%/cover}
+#books:empty{display:none}
+#empty{margin:clamp(24px,5vh,52px) auto 30px;text-align:center}
+#empty::before{
+ content:"";display:block;margin:0 auto 14px;
+ width:min(308px,72vw,39vh);aspect-ratio:472/326;
+ /* Show just the complete illustration region in the original Leaf design sprite.
+    Source rectangle: (590,350), 472 x 326 within a 1672 x 940 canvas. */
+ background:url(shelf-art.png) no-repeat 49.166667% 57.003257% / 354.237288% auto;
+ background-color:var(--paper);background-blend-mode:darken;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 5% 95%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 5% 95%,transparent);
+ mask-composite:intersect;
+}
+@media(max-height:700px){#empty{margin:20px auto}#empty::before{width:min(62vw,32vh);margin-bottom:8px}}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 19px;border-radius:9px;text-align:center;pointer-events:none}
 @media(max-width:760px){#auth{display:block;margin:20px auto}.art{min-height:150px;background-position:center 59%}#login{padding:25px}.account{gap:8px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}#who{display:none}.brand{font-size:30px}.brand svg{width:30px}.heading{margin:27px 0 12px}#add{font-size:14px;padding:9px 12px}#add b{margin:0}.eyebrow{font-size:10px}.query,nav{width:100%}.search{flex:1;min-width:0}nav{justify-content:space-between;gap:0}nav button{font-size:13px;padding:9px 6px}nav span{margin-left:3px}#books{grid-template-columns:1fr;gap:12px}.tools{margin-bottom:16px}.query select{padding:8px}.cover{flex-basis:88px;height:136px}article{padding:15px}#mode{max-width:42vw}dialog{padding:20px}}

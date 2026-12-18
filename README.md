@@ -2,6 +2,8 @@
 
 Personal library for Cloud Computing 507333. Readers sign up with email and password, keep private notes, search by title or author, filter by reading status and manage their own books.
 
+[Open Leaf on Firebase Hosting](https://leaf-cloud-library.web.app/)
+
 ## Run locally
 
 Use Node.js 22 or 24 with npm and Java 21 on PATH. The first run needs internet for packages and emulator downloads. Run from the directory containing package.json.
@@ -42,3 +44,7 @@ On Linux, Playwright may also request system libraries. Alternatively set CHROME
 - node build.mjs --preview also writes a separate, offline in-memory UI sample in the parent directory. It has no sign-in or cloud persistence and is never deployed.
 
 The client loads the complete private shelf. Use pagination for larger collections. An active connection is required for confirmed writes. The session ends on sign-out or when the browser session ends. Accounts do not share books. Restrict console access to project administrators. The login illustration was generated for Leaf.
+
+## Empty shelf design
+
+The second illustration uses a dedicated sprite in src/shelf-art.png. The login picture stays unchanged. The offline preview starts with no books and resets on refresh. Open Leaf-Shelf-Preview.html for a local demo, or use the live site to save books.
